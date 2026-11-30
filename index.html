@@ -12,11 +12,75 @@
 <article>
 <div>
   <form id="myform" action="">
-    <!-- TODO TODO TODO -->
+    <fieldset>
+      <legend>Personal Information</legend>
 
-    <!-- List of Countries -->
-    <select id="loc" name="country1">
-    </select>
+      <label for="title">Title</label>
+      <select id="title" name="title">
+        <option value="">--</option>
+        <option value="mr">Mr.</option>
+        <option value="mrs">Mrs.</option>
+        <option value="ms">Ms.</option>
+      </select>
+
+      <label for="firstname">First name</label>
+      <input type="text" id="firstname" name="firstname" placeholder="Your first name here" required>
+
+      <label for="lastname">Last name</label>
+      <input type="text" id="lastname" name="lastname" placeholder="Your last name here" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="youremail@server.com" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>Address</legend>
+
+      <label for="street">Street</label>
+      <input type="text" id="street" name="street" placeholder="Street, number, apartment" required>
+
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" placeholder="City" required>
+
+      <label for="postcode">Postal code</label>
+      <input type="text" id="postcode" name="postcode" placeholder="DDDD-DDD" pattern="\d{4}-\d{3}" title="Format: DDDD-DDD (e.g. 4900-348)" required>
+
+      <label for="loc">Country</label>
+      <!-- List of Countries (filled by loadloc.js) -->
+      <select id="loc" name="country1" required>
+        <option value="">Select a country</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payment details</legend>
+
+      <fieldset>
+        <legend>Credit card</legend>
+        <input type="radio" id="visa" name="cardtype" value="visa" required>
+        <label for="visa">Visa</label>
+
+        <input type="radio" id="mastercard" name="cardtype" value="mastercard">
+        <label for="mastercard">Mastercard</label>
+
+        <input type="radio" id="sas" name="cardtype" value="sas">
+        <label for="sas">SAS Card</label>
+      </fieldset>
+
+      <label for="cardnumber">Card number</label>
+      <input type="text" id="cardnumber" name="cardnumber" placeholder="Card number" inputmode="numeric" pattern="\d{13,19}" title="13 to 19 digits" required>
+
+      <label for="expiry">Expiry date</label>
+      <input type="month" id="expiry" name="expiry" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>Terms and Conditions</legend>
+      <input type="checkbox" id="terms" name="terms" required>
+      <label for="terms">I agree to the terms and conditions</label>
+    </fieldset>
+
+    <button type="submit">Submit my details</button>
 
   </form>
 </div>
